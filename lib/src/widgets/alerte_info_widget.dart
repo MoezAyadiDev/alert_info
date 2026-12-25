@@ -1,7 +1,9 @@
+import 'dart:async';
+
 import 'package:alert_info/src/utils/alerte_helper.dart';
 import 'package:alert_info/src/widgets/alerte_info_animated.dart';
 import 'package:alert_info/src/utils/holder_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AlerteInfoWidget extends StatefulWidget {
   final VoidCallback onDismissed;
@@ -26,7 +28,7 @@ class _AlerteInfoWidgetState extends State<AlerteInfoWidget>
   late double finalWidth;
   late double textWidth;
   late double textHeight;
-  bool _isDissmissed = false;
+  Timer? _timer;
   late AnimationController _controller;
 
   @override
@@ -35,43 +37,38 @@ class _AlerteInfoWidgetState extends State<AlerteInfoWidget>
     _controller = AnimationController(
       duration: const Duration(milliseconds: 400),
       vsync: this,
-    );
+    )..addStatusListener(_onStatusChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
-  Future<void> _playAnimation() async {
-    try {
-      await _controller.forward();
-      Future.delayed(Duration(seconds: widget.alerteHelper.duration)).then((_) {
-        if (mounted && !_isDissmissed) {
-          _controller.reverse();
-        }
-      });
-    } on TickerCanceled {
-      //Ticker canceled
+  void _onStatusChanged(AnimationStatus status) {
+    if (status == AnimationStatus.completed) {
+      _timer = Timer(
+        Duration(seconds: widget.alerteHelper.duration),
+        _controller.reverse,
+      );
+    } else if (status == AnimationStatus.dismissed) {
+      widget.onDismissed();
     }
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!isInnited) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        finalHeight = _globalKey.currentContext!.size!.height;
-        finalWidth = _globalKey.currentContext!.size!.width;
-        textWidth = _textKey.currentContext!.size!.width;
-        textHeight = _textKey.currentContext!.size!.height;
-        _playAnimation();
-        setState(() {
-          isInnited = true;
-        });
-      });
-    }
+  void _measure() {
+    if (!mounted) return;
+    setState(() {
+      finalHeight = _globalKey.currentContext!.size!.height;
+      finalWidth = _globalKey.currentContext!.size!.width;
+      textWidth = _textKey.currentContext!.size!.width;
+      textHeight = _textKey.currentContext!.size!.height;
+      isInnited = true;
+    });
+    _controller.forward();
   }
 
   @override
@@ -95,11 +92,7 @@ class _AlerteInfoWidgetState extends State<AlerteInfoWidget>
             finalHeight: finalHeight,
             textWidth: textWidth,
             textHeight: textHeight,
-            onDismissed: () {
-              _isDissmissed = true;
-              _controller.stop();
-              widget.onDismissed();
-            },
+            onDismissed: widget.onDismissed,
           ),
       ],
     );

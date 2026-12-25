@@ -1,13 +1,19 @@
 import 'package:alert_info/src/utils/alerte_helper.dart';
 import 'package:alert_info/src/widgets/alerte_info_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum MessagePosition { top, bottom }
 
 enum TypeInfo { warning, error, success, info }
 
-OverlayEntry? _previousEntry;
-OverlayState? overlayState;
+OverlayEntry? _currentEntry;
+
+void _removeCurrentEntry() {
+  _currentEntry
+    ?..remove()
+    ..dispose();
+  _currentEntry = null;
+}
 
 class AlertInfo {
   ///represents a handle to the location of a widget in the widget tree
@@ -16,11 +22,11 @@ class AlertInfo {
   ///The text to be displayed
   final String text;
 
-  ///The position of the alerte info `Top` or `Bottom`
+  ///The position of the alert info `Top` or `Bottom`
   ///
   ///By default is [MessagePosition.top]
   ///
-  ///to display the alrte info at the bottom
+  ///to display the alert info at the bottom
   ///use [MessagePosition.bottom]
   final MessagePosition position;
 
@@ -29,58 +35,60 @@ class AlertInfo {
   ///by default `padding = 30`
   final double padding;
 
-  ///The duration in seconde of the alert info
+  ///The duration in seconds of the alert info
   ///
-  ///by default `duration = 3` seconde
+  ///by default `duration = 3` seconds
   final int duration;
 
-  ///Optionnal : background color
+  ///Optional : background color
   ///
   ///by default the surface color of the inverse theme
   final Color? backgroundColor;
 
-  ///Optionnal : text color
+  ///Optional : text color
   ///
   ///by default the onSurface color of the inverse theme
   ///
   final Color? textColor;
 
-  ///Optionnal : icon color
+  ///Optional : icon color
   ///
-  ///by default depond on [TypeInfo] and [ThemeMode]
+  ///by default depends on [TypeInfo] and [ThemeMode]
   ///
-  /// - `info` : ThemeMode is dark `greenAccent` else `green`
-  /// - `success` : ThemeMode is dark `greenAccent` else `green`
-  /// - `warning` : ThemeMode is dark `orangeAccent` else `orange`
-  /// - `error` : ThemeMode is dark `redAccent` else `red`
+  /// - `info` : ThemeMode is dark `green` else `greenAccent`
+  /// - `success` : ThemeMode is dark `green` else `greenAccent`
+  /// - `warning` : ThemeMode is dark `orange` else `orangeAccent`
+  /// - `error` : ThemeMode is dark `red` else `redAccent`
   final Color? iconColor;
-
-  /// Optional callback that is called when the [action] is clicked.
-  final Color? actionColor;
-  final String? action;
 
   /// Optional : action color
   ///
   /// by default the color of TextButton of the inverse theme
-  final Function? actionCallback;
+  final Color? actionColor;
 
-  /// Optional : icon to diplay
+  /// Optional : text of the action button, not displayed when null
+  final String? action;
+
+  /// Optional callback that is called when the [action] is clicked.
+  final VoidCallback? actionCallback;
+
+  /// Optional : icon to display
   ///
-  /// by default depend of [TypeInfo]
+  /// by default depends on [TypeInfo]
   final IconData? icon;
 
   /// Optional : [TypeInfo] `warning`, `error`, `success`, `info`
   ///
   /// by default `TypeInfo.info`
   ///
-  /// Change the icon and his color
+  /// Change the icon and its color
   final TypeInfo typeInfo;
 
   ///Display an animated Alert info
   ///
   ///Require the context and the text to be displayed
   ///
-  ///There a four type of alert `warning`, `error`, `success`, `info`
+  ///There are four types of alert `warning`, `error`, `success`, `info`
   ///
   /// ```dart
   /// AlertInfo.show(
@@ -132,30 +140,22 @@ class AlertInfo {
       icon: icon,
     );
 
-    overlayState ??= Overlay.of(context);
-    if (!overlayState!.mounted) {
-      overlayState = Overlay.of(context);
-    }
-    late OverlayEntry overlayEntry;
+    final OverlayState overlay = Overlay.of(context);
+    late final OverlayEntry overlayEntry;
     overlayEntry = OverlayEntry(
       builder: (context) {
         return AlerteInfoWidget(
           alerteHelper: alerteHelper,
           onDismissed: () {
-            if (overlayEntry.mounted && _previousEntry == overlayEntry) {
-              overlayEntry.remove();
-              _previousEntry = null;
+            if (_currentEntry == overlayEntry) {
+              _removeCurrentEntry();
             }
           },
         );
       },
     );
-    if (_previousEntry != null && _previousEntry!.mounted) {
-      _previousEntry?.remove();
-    }
-    if (overlayState != null) {
-      overlayState!.insert(overlayEntry);
-      _previousEntry = overlayEntry;
-    }
+    _removeCurrentEntry();
+    overlay.insert(overlayEntry);
+    _currentEntry = overlayEntry;
   }
 }

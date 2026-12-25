@@ -1,5 +1,6 @@
 import 'package:alert_info/src/utils/alerte_helper.dart';
-import 'package:flutter/material.dart';
+import 'package:alert_info/src/widgets/alerte_action_button.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AlerteInfoAnimated extends StatelessWidget {
   final AlerteHelper alerteHelper;
@@ -27,89 +28,96 @@ class AlerteInfoAnimated extends StatelessWidget {
     required this.textWidth,
     required this.textHeight,
     required this.onDismissed,
-  })  : opacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-          CurvedAnimation(
-            parent: controller,
-            curve: const Interval(0.0, 0.200, curve: Curves.ease),
-          ),
-        ),
-        topPosition = TweenSequence(<TweenSequenceItem<double>>[
-          TweenSequenceItem<double>(
-            tween: Tween(
-              begin: alerteHelper.isTop
-                  ? -(finalHeight + 10)
-                  : alerteHelper.maxHeight + finalHeight,
-              end: alerteHelper.isTop
-                  ? alerteHelper.padding
-                  : alerteHelper.maxHeight - alerteHelper.padding - finalHeight,
-            ).chain(CurveTween(curve: Curves.easeInOut)),
-            weight: sequence1,
-          ),
-          TweenSequenceItem<double>(
-            tween: ConstantTween<double>(
-              alerteHelper.isTop
-                  ? alerteHelper.padding
-                  : alerteHelper.maxHeight - alerteHelper.padding - finalHeight,
-            ),
-            weight: sequence23,
-          ),
-        ]).animate(
-          CurvedAnimation(
-            parent: controller,
-            curve: const Interval(0.0, 1.0),
-          ),
-        ),
-        height = TweenSequence(<TweenSequenceItem<double>>[
-          TweenSequenceItem<double>(
-            tween: Tween(
-              begin: 55.0,
-              end: 45.0,
-            ).chain(CurveTween(curve: Curves.linear)),
-            weight: 20,
-          ),
-          TweenSequenceItem<double>(
-            tween: Tween(
-              begin: 45.0,
-              end: finalHeight,
-            ).chain(CurveTween(curve: Curves.linear)),
-            weight: 10,
-          ),
-          TweenSequenceItem<double>(
-            tween: ConstantTween<double>(finalHeight),
-            weight: 70,
-          ),
-          //
-        ]).animate(
-          CurvedAnimation(
-            parent: controller,
-            curve: const Interval(0.0, 1.0),
-          ),
-        ),
-        width = TweenSequence(<TweenSequenceItem<double>>[
-          TweenSequenceItem<double>(
-            tween: ConstantTween<double>(44.0),
-            weight: sequence1,
-          ),
-          TweenSequenceItem<double>(
-            tween: Tween(
-              begin: 44.0,
-              end: finalWidth - 40,
-            ).chain(CurveTween(curve: Curves.easeIn)),
-            weight: sequence2 / 2,
-          ),
-          TweenSequenceItem<double>(
-            tween: Tween(
-              begin: finalWidth - 40,
-              end: finalWidth,
-            ).chain(CurveTween(curve: Curves.elasticOut)),
-            weight: sequence2 / 2,
-          ),
-        ]).animate(
-          CurvedAnimation(
-            parent: controller,
-            curve: const Interval(0.0, 1.0),
-          ),
-        );
+  }) : opacity = Tween<double>(begin: 0.0, end: 1.0).animate(
+         CurvedAnimation(
+           parent: controller,
+           curve: const Interval(0.0, 0.200, curve: Curves.ease),
+         ),
+       ),
+       topPosition =
+           TweenSequence(<TweenSequenceItem<double>>[
+             TweenSequenceItem<double>(
+               tween: Tween(
+                 begin: alerteHelper.isTop
+                     ? -(finalHeight + 10)
+                     : alerteHelper.maxHeight + finalHeight,
+                 end: alerteHelper.isTop
+                     ? alerteHelper.padding
+                     : alerteHelper.maxHeight -
+                           alerteHelper.padding -
+                           finalHeight,
+               ).chain(CurveTween(curve: Curves.easeInOut)),
+               weight: sequence1,
+             ),
+             TweenSequenceItem<double>(
+               tween: ConstantTween<double>(
+                 alerteHelper.isTop
+                     ? alerteHelper.padding
+                     : alerteHelper.maxHeight -
+                           alerteHelper.padding -
+                           finalHeight,
+               ),
+               weight: sequence23,
+             ),
+           ]).animate(
+             CurvedAnimation(
+               parent: controller,
+               curve: const Interval(0.0, 1.0),
+             ),
+           ),
+       height =
+           TweenSequence(<TweenSequenceItem<double>>[
+             TweenSequenceItem<double>(
+               tween: Tween(
+                 begin: 55.0,
+                 end: 45.0,
+               ).chain(CurveTween(curve: Curves.linear)),
+               weight: 20,
+             ),
+             TweenSequenceItem<double>(
+               tween: Tween(
+                 begin: 45.0,
+                 end: finalHeight,
+               ).chain(CurveTween(curve: Curves.linear)),
+               weight: 10,
+             ),
+             TweenSequenceItem<double>(
+               tween: ConstantTween<double>(finalHeight),
+               weight: 70,
+             ),
+             //
+           ]).animate(
+             CurvedAnimation(
+               parent: controller,
+               curve: const Interval(0.0, 1.0),
+             ),
+           ),
+       width =
+           TweenSequence(<TweenSequenceItem<double>>[
+             TweenSequenceItem<double>(
+               tween: ConstantTween<double>(44.0),
+               weight: sequence1,
+             ),
+             TweenSequenceItem<double>(
+               tween: Tween(
+                 begin: 44.0,
+                 end: finalWidth - 40,
+               ).chain(CurveTween(curve: Curves.easeIn)),
+               weight: sequence2 / 2,
+             ),
+             TweenSequenceItem<double>(
+               tween: Tween(
+                 begin: finalWidth - 40,
+                 end: finalWidth,
+               ).chain(CurveTween(curve: Curves.elasticOut)),
+               weight: sequence2 / 2,
+             ),
+           ]).animate(
+             CurvedAnimation(
+               parent: controller,
+               curve: const Interval(0.0, 1.0),
+             ),
+           );
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +130,7 @@ class AlerteInfoAnimated extends StatelessWidget {
           child: Material(
             color: Colors.transparent,
             child: Dismissible(
-              key: UniqueKey(),
+              key: const ValueKey('alert_info'),
               direction: DismissDirection.horizontal,
               onDismissed: (direction) {
                 onDismissed.call();
@@ -148,7 +156,6 @@ class AlerteInfoAnimated extends StatelessWidget {
                     ],
                   ),
                   child: Stack(
-                    // clipBehavior: Clip.antiAlias,
                     alignment: AlignmentDirectional.centerStart,
                     children: [
                       Positioned(
@@ -166,7 +173,7 @@ class AlerteInfoAnimated extends StatelessWidget {
                           height: textHeight,
                           child: Text(
                             alerteHelper.text,
-                            style: TextStyle(color: alerteHelper.textColor),
+                            style: alerteHelper.textStyle,
                             maxLines: 10,
                           ),
                         ),
@@ -174,30 +181,7 @@ class AlerteInfoAnimated extends StatelessWidget {
                       if (alerteHelper.action != null)
                         Positioned(
                           left: textWidth + 48,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              maxWidth: 120,
-                              maxHeight: 45,
-                            ),
-                            child: Theme(
-                              data: ThemeData(
-                                brightness: alerteHelper.isThemeDark
-                                    ? Brightness.light
-                                    : Brightness.dark,
-                                colorScheme: alerteHelper.scheme,
-                              ),
-                              child: TextButton(
-                                onPressed: () =>
-                                    alerteHelper.actionCallback != null
-                                        ? alerteHelper.actionCallback!()
-                                        : null,
-                                child: Text(
-                                  alerteHelper.action!,
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                            ),
-                          ),
+                          child: AlerteActionButton(alerteHelper: alerteHelper),
                         ),
                     ],
                   ),

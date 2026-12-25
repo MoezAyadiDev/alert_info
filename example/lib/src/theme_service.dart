@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ThemeService {
   ThemeService._();
@@ -9,11 +9,11 @@ class ThemeService {
   static ThemeData get darkTheme => _theme(Brightness.dark);
 
   static ThemeData _theme(Brightness brighttness) => ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: primaryColor,
-          brightness: brighttness,
-        ),
-        brightness: brighttness,
-      );
+    useMaterial3: true,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: primaryColor,
+      brightness: brighttness,
+    ),
+    brightness: brighttness,
+  );
 }

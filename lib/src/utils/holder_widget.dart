@@ -1,5 +1,6 @@
 import 'package:alert_info/src/utils/alerte_helper.dart';
-import 'package:flutter/material.dart';
+import 'package:alert_info/src/widgets/alerte_action_button.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HolderWidget extends StatelessWidget {
   final GlobalKey globalKey;
@@ -19,7 +20,10 @@ class HolderWidget extends StatelessWidget {
       child: Opacity(
         opacity: 1.0,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 400, minWidth: 100),
+          constraints: BoxConstraints(
+            maxWidth: alerteHelper.maxAlertWidth,
+            minWidth: 100,
+          ),
           key: globalKey,
           child: Padding(
             padding: const EdgeInsets.symmetric(
@@ -33,21 +37,19 @@ class HolderWidget extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 10, right: 10),
                   child: Icon(alerteHelper.icon, size: 25.0),
                 ),
-                Flexible(child: Text(key: textKey, alerteHelper.text)),
+                Flexible(
+                  child: Text(
+                    key: textKey,
+                    alerteHelper.text,
+                    style: alerteHelper.textStyle,
+                    maxLines: 10,
+                  ),
+                ),
                 if (alerteHelper.action == null) const SizedBox(width: 10),
                 if (alerteHelper.action != null)
                   Padding(
                     padding: const EdgeInsets.only(left: 3, right: 2),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: 120,
-                        maxHeight: 45,
-                      ),
-                      child: TextButton(
-                        onPressed: () {},
-                        child: Text(alerteHelper.action!),
-                      ),
-                    ),
+                    child: AlerteActionButton(alerteHelper: alerteHelper),
                   ),
               ],
             ),

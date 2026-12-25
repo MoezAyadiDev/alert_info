@@ -1,16 +1,20 @@
 ## Alert Info
 
-is an animated alert info to replace default snackbar
+An animated alert info to replace the default snackbar.
 
 ![Preview](example/assets/alert_info_screen.gif)
 
 ## Installation
 
-Add `alert_info` to your `pubspec.yaml` as a dependacy
+Add `alert_info` to your `pubspec.yaml` as a dependency
 
 ```yaml
-dependencies: alert_info:0.0.8
+dependencies:
+  alert_info: ^1.0.0
 ```
+
+Requires Flutter 3.44 or later. The alert follows the theme of apps using either
+`package:material_ui` or `package:flutter/material.dart`.
 
 ## Usage
 
@@ -29,7 +33,7 @@ AlertInfo.show(
 );
 ```
 
-### TypeInfo (Optinal)
+### TypeInfo (Optional)
 
 Different type of alert to change the icon and color
 
@@ -76,9 +80,9 @@ AlertInfo.show(
 );
 ```
 
-### Alert position and padding (Optinal)
+### Alert position and padding (Optional)
 
-by default the alert apear from the top, to diplsay the alert from bottom use `position` parm `MessagePosition.bottom`
+by default the alert appears from the top, to display the alert from the bottom set the `position` param to `MessagePosition.bottom`
 
 ```dart
 AlertInfo.show(
@@ -88,9 +92,9 @@ AlertInfo.show(
 );
 ```
 
-the `padding` param is use to indicate the exact padding from top if the alert is `MessagePosition.top` or bottom padding if is `MessagePosition.bottom`
+the `padding` param is used to indicate the exact padding from top if the alert is `MessagePosition.top` or bottom padding if is `MessagePosition.bottom`
 
-### Alert with Action (Optinal)
+### Alert with Action (Optional)
 
 To add action use `action` as string and `actionCallback` as function
 
@@ -105,20 +109,20 @@ AlertInfo.show(
 );
 ```
 
-### Decortaion (Optinal)
+### Decoration (Optional)
 
-The default color depend of ThemeMode of the Widget.
-if the current ThemeMode is `Light`the alert use dark theme. Otherwise use light theme.
+The default colors depend on the ThemeMode of the widget.
+If the current ThemeMode is `Light` the alert uses the dark theme, otherwise it uses the light theme.
 
-- `backgroundColor` : to change the backgroud color of alert by default is surface color of opposite theme.
-- `textColor` : the text color of the message by default is onSurface color of opposite theme.
-- `actionColor` : the text color of the action by default is TextButton color color of opposite theme.
+- `backgroundColor` : to change the background color of the alert, by default the surface color of the opposite theme.
+- `textColor` : the text color of the message, by default the onSurface color of the opposite theme.
+- `actionColor` : the text color of the action, by default the TextButton color of the opposite theme.
 
-### Duration and dismiss (Optinal)
+### Duration and dismiss (Optional)
 
-`duration` : The duration in seconde for alert will be display by default 3 seondes
+`duration` : how long the alert is displayed, in seconds, by default 3 seconds
 
-to dispose the alert swipe the widget on horizantal direction.
+to dismiss the alert, swipe it horizontally.
 
 ## Contributing
 
