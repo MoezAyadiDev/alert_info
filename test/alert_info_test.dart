@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers_widgets.dart';
 
-void main() async {
+void main() {
   testWidgets('Display info', (WidgetTester tester) async {
     await tester.pumpWidget(AlertHelperTest.infoWidget);
 
@@ -28,5 +28,4 @@ void main() async {
     expect(iconSuccess, findsNothing);
     expect(iconError, findsNothing);
   });
-  // await Future.delayed(const Duration(seconds: 3));
 }

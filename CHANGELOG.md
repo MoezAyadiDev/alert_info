@@ -1,3 +1,17 @@
+## 1.0.0
+
+- **Breaking**: requires Flutter 3.44 / Dart 3.12 or later.
+- **Breaking**: `actionCallback` is now a `VoidCallback?` instead of a `Function?`.
+- **Breaking**: remove the global `overlayState` variable, which was exposed by mistake.
+- Update: migrate from the deprecated `package:flutter/material.dart` to `package:material_ui`. The theme of apps that still use `package:flutter/material.dart` is still followed.
+- Fix: `actionColor` was ignored.
+- Fix: the alert is now removed from the overlay once its duration has elapsed.
+- Fix: long messages no longer overflow screens narrower than 400 pixels.
+- Fix: the alert is displayed in the overlay of the given context instead of the first overlay ever used.
+- Fix: alerts displayed in the same frame no longer stay stacked.
+- Fix: cancel the pending timer when the alert is disposed.
+- Doc: fix the installation instructions, the default icon colors and typos.
+
 ## 0.0.8
 
 - Fix warning `formatting issues`.

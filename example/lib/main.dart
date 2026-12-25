@@ -1,7 +1,7 @@
 import 'package:alert_info/alert_info.dart';
 import 'package:example/src/switch_widget.dart';
 import 'package:example/src/theme_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -46,20 +46,16 @@ class _MyAppState extends State<MyApp> {
           }
 
           return Scaffold(
-            appBar: AppBar(
-              title: const Text('Alert info example'),
-            ),
+            appBar: AppBar(title: const Text('Alert info example')),
             body: SingleChildScrollView(
               child: Column(
                 children: [
                   SwitcherWidget(
                     text: 'Top info',
                     callback: (value) {
-                      setState(
-                        () {
-                          isTop = value;
-                        },
-                      );
+                      setState(() {
+                        isTop = value;
+                      });
                     },
                   ),
                   SwitcherWidget(
@@ -79,14 +75,10 @@ class _MyAppState extends State<MyApp> {
                       });
                     },
                   ),
-                  const Text(
-                    '--------------- Text to display ---------------',
-                  ),
+                  const Text('--------------- Text to display ---------------'),
                   SizedBox(
                     width: 400,
-                    child: TextField(
-                      controller: textController,
-                    ),
+                    child: TextField(controller: textController),
                   ),
                   const SizedBox(height: 30),
                   ElevatedButton(

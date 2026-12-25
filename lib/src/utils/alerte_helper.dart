@@ -1,5 +1,8 @@
+import 'dart:math';
+
 import 'package:alert_info/alert_info.dart';
-import 'package:flutter/material.dart';
+import 'package:alert_info/src/utils/host_theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AlerteHelper {
   final String text;
@@ -7,7 +10,7 @@ class AlerteHelper {
   final double padding;
   final int duration;
   final String? action;
-  final Function? actionCallback;
+  final VoidCallback? actionCallback;
   final TypeInfo typeInfo;
   late IconData icon;
   late ColorScheme scheme;
@@ -19,6 +22,7 @@ class AlerteHelper {
   late double maxWidth;
   late bool isThemeDark;
   late double maxHeight;
+  late TextStyle textStyle;
 
   AlerteHelper({
     required BuildContext context,
@@ -38,16 +42,19 @@ class AlerteHelper {
     final size = MediaQuery.of(context).size;
     maxWidth = size.width;
     maxHeight = size.height;
-    final ThemeData theme = Theme.of(context);
+    final HostTheme theme = HostTheme.of(context);
     isThemeDark = theme.brightness == Brightness.dark;
     scheme = ColorScheme.fromSeed(
-      seedColor: theme.colorScheme.primary,
+      seedColor: theme.primaryColor,
       brightness: isThemeDark ? Brightness.light : Brightness.dark,
     );
     _backgroundColor = backgroundColor ?? scheme.surface;
     _textColor = textColor ?? scheme.onSurface;
+    textStyle = (theme.textStyle ?? const TextStyle()).copyWith(
+      color: _textColor,
+    );
     _iconColor = iconColor ?? _getIconColor();
-    _actionColor = actionColor ?? scheme.primaryFixed;
+    _actionColor = actionColor ?? scheme.primary;
     this.icon = icon ?? _getIcon();
   }
 
@@ -81,6 +88,9 @@ class AlerteHelper {
         return (isThemeDark ? Colors.red : Colors.redAccent);
     }
   }
+
+  /// The largest width of the alert, keeping a margin on narrow screens.
+  double get maxAlertWidth => max(100, min(400, maxWidth - 20));
 
   bool get isTop => position == MessagePosition.top;
 }

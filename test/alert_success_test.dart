@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers_widgets.dart';
 
-void main() async {
-  // await Future.delayed(const Duration(seconds: 3));
-  testWidgets('Display warning', (WidgetTester tester) async {
+void main() {
+  testWidgets('Display success', (WidgetTester tester) async {
     await tester.pumpWidget(AlertHelperTest.successWidget);
 
     final actionButton = find.text('Display alert');
