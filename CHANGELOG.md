@@ -1,3 +1,7 @@
+## 1.0.1
+
+- Fix: the default colors ignored the app `ColorScheme`. The alert now uses `inverseSurface` for the background, `onInverseSurface` for the text and `inversePrimary` for the action, in light and dark themes. The default colors may change slightly; `backgroundColor`, `textColor` and `actionColor` still override them.
+
 ## 1.0.0
 
 - **Breaking**: requires Flutter 3.44 / Dart 3.12 or later.

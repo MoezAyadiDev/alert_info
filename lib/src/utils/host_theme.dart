@@ -12,12 +12,16 @@ import 'package:material_ui/material_ui.dart';
 /// `Theme` widgets, so the one that is the closest to the context is used.
 class HostTheme {
   final Brightness brightness;
-  final Color primaryColor;
+  final Color inverseSurface;
+  final Color onInverseSurface;
+  final Color inversePrimary;
   final TextStyle? textStyle;
 
   const HostTheme({
     required this.brightness,
-    required this.primaryColor,
+    required this.inverseSurface,
+    required this.onInverseSurface,
+    required this.inversePrimary,
     required this.textStyle,
   });
 
@@ -26,14 +30,18 @@ class HostTheme {
       final theme = legacy.Theme.of(context);
       return HostTheme(
         brightness: theme.brightness,
-        primaryColor: theme.colorScheme.primary,
+        inverseSurface: theme.colorScheme.inverseSurface,
+        onInverseSurface: theme.colorScheme.onInverseSurface,
+        inversePrimary: theme.colorScheme.inversePrimary,
         textStyle: theme.textTheme.bodyMedium,
       );
     }
     final theme = Theme.of(context);
     return HostTheme(
       brightness: theme.brightness,
-      primaryColor: theme.colorScheme.primary,
+      inverseSurface: theme.colorScheme.inverseSurface,
+      onInverseSurface: theme.colorScheme.onInverseSurface,
+      inversePrimary: theme.colorScheme.inversePrimary,
       textStyle: theme.textTheme.bodyMedium,
     );
   }

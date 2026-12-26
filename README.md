@@ -10,10 +10,10 @@ Add `alert_info` to your `pubspec.yaml` as a dependency
 
 ```yaml
 dependencies:
-  alert_info: ^1.0.0
+  alert_info: ^1.0.1
 ```
 
-Requires Flutter 3.44 or later. The alert follows the theme of apps using either
+Requires Flutter 3.44 or later. The alert uses the theme colors of apps using either
 `package:material_ui` or `package:flutter/material.dart`.
 
 ## Usage
@@ -111,12 +111,12 @@ AlertInfo.show(
 
 ### Decoration (Optional)
 
-The default colors depend on the ThemeMode of the widget.
-If the current ThemeMode is `Light` the alert uses the dark theme, otherwise it uses the light theme.
+The default colors are the inverse colors of the app `ColorScheme`, like the Flutter `SnackBar`:
+the alert is dark in a light theme and light in a dark theme.
 
-- `backgroundColor` : to change the background color of the alert, by default the surface color of the opposite theme.
-- `textColor` : the text color of the message, by default the onSurface color of the opposite theme.
-- `actionColor` : the text color of the action, by default the TextButton color of the opposite theme.
+- `backgroundColor` : to change the background color of the alert, by default `ColorScheme.inverseSurface`.
+- `textColor` : the text color of the message, by default `ColorScheme.onInverseSurface`.
+- `actionColor` : the text color of the action, by default `ColorScheme.inversePrimary`.
 
 ### Duration and dismiss (Optional)
 
