@@ -13,7 +13,6 @@ class AlerteHelper {
   final VoidCallback? actionCallback;
   final TypeInfo typeInfo;
   late IconData icon;
-  late ColorScheme scheme;
 
   late Color _backgroundColor;
   late Color _textColor;
@@ -44,17 +43,13 @@ class AlerteHelper {
     maxHeight = size.height;
     final HostTheme theme = HostTheme.of(context);
     isThemeDark = theme.brightness == Brightness.dark;
-    scheme = ColorScheme.fromSeed(
-      seedColor: theme.primaryColor,
-      brightness: isThemeDark ? Brightness.light : Brightness.dark,
-    );
-    _backgroundColor = backgroundColor ?? scheme.surface;
-    _textColor = textColor ?? scheme.onSurface;
+    _backgroundColor = backgroundColor ?? theme.inverseSurface;
+    _textColor = textColor ?? theme.onInverseSurface;
     textStyle = (theme.textStyle ?? const TextStyle()).copyWith(
       color: _textColor,
     );
     _iconColor = iconColor ?? _getIconColor();
-    _actionColor = actionColor ?? scheme.primary;
+    _actionColor = actionColor ?? theme.inversePrimary;
     this.icon = icon ?? _getIcon();
   }
 

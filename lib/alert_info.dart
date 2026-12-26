@@ -42,12 +42,12 @@ class AlertInfo {
 
   ///Optional : background color
   ///
-  ///by default the surface color of the inverse theme
+  ///by default the `inverseSurface` color of the app theme
   final Color? backgroundColor;
 
   ///Optional : text color
   ///
-  ///by default the onSurface color of the inverse theme
+  ///by default the `onInverseSurface` color of the app theme
   ///
   final Color? textColor;
 
@@ -63,7 +63,7 @@ class AlertInfo {
 
   /// Optional : action color
   ///
-  /// by default the color of TextButton of the inverse theme
+  /// by default the `inversePrimary` color of the app theme
   final Color? actionColor;
 
   /// Optional : text of the action button, not displayed when null

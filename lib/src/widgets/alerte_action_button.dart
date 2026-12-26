@@ -11,7 +11,11 @@ class AlerteActionButton extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 120, maxHeight: 45),
       child: Theme(
-        data: ThemeData(colorScheme: alerteHelper.scheme),
+        data: ThemeData(
+          brightness: alerteHelper.isThemeDark
+              ? Brightness.light
+              : Brightness.dark,
+        ),
         child: TextButton(
           style: TextButton.styleFrom(
             foregroundColor: alerteHelper.actionColor,

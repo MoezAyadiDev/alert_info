@@ -8,7 +8,7 @@ import 'package:alert_info/src/utils/host_theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-const primary = Color(0xFF123456);
+const inversePrimary = Color(0xFF123456);
 
 void main() {
   Future<HostTheme> read(
@@ -34,14 +34,14 @@ void main() {
       tester,
       (home) => MaterialApp(
         theme: ThemeData(
-          colorScheme: const ColorScheme.dark(primary: primary),
+          colorScheme: const ColorScheme.dark(inversePrimary: inversePrimary),
           fontFamily: 'Custom',
         ),
         home: home,
       ),
     );
     expect(theme.brightness, Brightness.dark);
-    expect(theme.primaryColor, primary);
+    expect(theme.inversePrimary, inversePrimary);
     expect(theme.textStyle?.fontFamily, 'Custom');
   });
 
@@ -50,14 +50,16 @@ void main() {
       tester,
       (home) => legacy.MaterialApp(
         theme: legacy.ThemeData(
-          colorScheme: const legacy.ColorScheme.dark(primary: primary),
+          colorScheme: const legacy.ColorScheme.dark(
+            inversePrimary: inversePrimary,
+          ),
           fontFamily: 'Custom',
         ),
         home: home,
       ),
     );
     expect(theme.brightness, Brightness.dark);
-    expect(theme.primaryColor, primary);
+    expect(theme.inversePrimary, inversePrimary);
     expect(theme.textStyle?.fontFamily, 'Custom');
   });
 
@@ -69,13 +71,13 @@ void main() {
       (home) => legacy_cupertino.CupertinoApp(
         theme: const legacy_cupertino.CupertinoThemeData(
           brightness: Brightness.dark,
-          primaryColor: primary,
         ),
         home: home,
       ),
     );
     expect(theme.brightness, Brightness.dark);
-    expect(theme.primaryColor, primary);
+    expect(theme.inverseSurface.computeLuminance(), greaterThan(0.5));
+    expect(theme.onInverseSurface.computeLuminance(), lessThan(0.2));
   });
 
   testWidgets('uses the closest theme when both are present', (tester) async {
